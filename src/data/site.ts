@@ -235,7 +235,7 @@ export const process = [
 ];
 
 export const features: { feature: string; benefit: string }[] = [
-  { feature: "Insulated walls and ceiling", benefit: "A more stable temperature for your belongings" },
+  { feature: "Double wall insulated construction", benefit: "High-grade aluminum with insulated walls and ceiling, for a more stable temperature inside" },
   { feature: "Wide roll-up door", benefit: "Easy, ground-level loading, no ramps to wrestle" },
   { feature: "Window", benefit: "Natural light, so you can see what you're doing" },
   { feature: "Walk-in side door", benefit: "Grab something without opening the main door" },
