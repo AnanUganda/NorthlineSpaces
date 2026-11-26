@@ -48,6 +48,18 @@ export const seo: Record<string, { title: string; description: string }> = {
     title: "Contact Us | Northline Spaces",
     description: "Call, email or message Northline Spaces about portable storage in Southern California. We respond within 15 minutes during business hours.",
   },
+  privacy: {
+    title: "Privacy Policy | Northline Spaces",
+    description: "How Northline Spaces collects, uses and protects the information you share on our website. We don't sell your data, and you can ask us to delete it any time.",
+  },
+  terms: {
+    title: "Terms of Use | Northline Spaces",
+    description: "The terms for using the Northline Spaces website: prices and quotes, photos, our content and the rules that apply.",
+  },
+  accessibility: {
+    title: "Accessibility | Northline Spaces",
+    description: "Northline Spaces aims to meet WCAG 2.1 AA so everyone can use our website. Tell us if anything gets in your way and we'll help.",
+  },
   quote: {
     title: "Get a Free Storage Quote | Northline Spaces",
     description:

@@ -167,7 +167,7 @@ function mapClosing(business: Business, sizes: d.Size[], rows: Raw[] | null): ty
   };
 }
 
-/** Fill {deliveryFee}, {deliveryRadius}, {town}, {callbackMinutes}, {businessHours} from Business details. */
+/** Fill {deliveryFee}, {deliveryRadius}, {town}, {callbackMinutes}, {businessHours}, {phone}, {email} from Business details. */
 export function fillTokens(text: string, b: Business): string {
   const tokens: Record<string, string> = {
     deliveryFee: b.deliveryFee,
@@ -176,6 +176,8 @@ export function fillTokens(text: string, b: Business): string {
     callbackMinutes: String(b.callbackMinutes),
     businessHours: b.hours,
     serviceArea: b.area,
+    phone: b.phone,
+    email: b.email,
   };
   return text.replace(/\{(\w+)\}/g, (m, k) => tokens[k] ?? m);
 }

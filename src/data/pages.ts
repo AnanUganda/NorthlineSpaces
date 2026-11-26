@@ -17,6 +17,7 @@
  * `node scripts/cms-sync.mjs`.
  */
 import { seo } from "./seo.ts";
+import { privacy, terms, accessibility, type LegalDoc } from "./legal.ts";
 
 export type FieldType = "TEXT" | "IMAGE";
 export type Field = { key: string; label: string; default: string; type?: FieldType };
@@ -60,6 +61,18 @@ const titled = (n: number, name: string, p: string, items: [string, string][], n
     f(`${p}${i + 1}Title`, `${n} · ${name} — ${noun} ${i + 1} title`, title),
     f(`${p}${i + 1}Text`, `${n} · ${name} — ${noun} ${i + 1} text`, text),
   ]);
+
+/** A policy page: hero, "last updated", short summary, then numbered sections (+2 spare slots). */
+const legalFields = (slug: string, doc: LegalDoc): Field[] => [
+  ...hero(doc.keyword, doc.headline, doc.accent, doc.intro, false),
+  f("updated", "2 · Last updated line", doc.updated),
+  f("summary", "2 · The short version (box at the top)", doc.summary),
+  ...[...doc.sections, ["", ""], ["", ""]].flatMap(([h, t], i) => [
+    f(`s${i + 1}Heading`, `3 · Section ${i + 1} — Heading${h ? "" : " (optional extra section)"}`, h),
+    f(`s${i + 1}Text`, `3 · Section ${i + 1} — Text (blank line = new paragraph, "- " = bullet)`, t),
+  ]),
+  ...seoFields(slug),
+];
 
 const seoFields = (slug: string): Field[] => [
   f("seoTitle", "SEO — Google title (about 50–60 characters)", seo[slug]?.title ?? ""),
@@ -380,6 +393,7 @@ export const pages = {
         ["We deliver it", "and place it exactly where you want"],
       ]),
       f("formNote", "2 · Form — Small print under the button", "Business hours are {businessHours}. Your details stay with us. No spam, ever."),
+      f("formConsent", "2 · Form — Consent line under the button (a Privacy Policy link is added after it)", "By sending this, you agree we may call, text or email you about your request. Message and data rates may apply."),
       f("thanksTitle", "2 · Form — Thank-you message, title", "Thanks, we've got your request."),
       f("thanksText", "2 · Form — Thank-you message, text", "Keep your phone close. We'll be in touch soon."),
       ...seoFields("quote"),
@@ -406,10 +420,20 @@ export const pages = {
       f("quoteText", "2 · Ways to reach us — Quote nudge, rest", "The free quote form is the fastest way to get one."),
       f("formTitle", "3 · Message form — Title", "Send us a message"),
       f("formNote", "3 · Message form — Small print under the button", "Your details stay with us. No spam, ever."),
+      f("formConsent", "3 · Message form — Consent line under the button (a Privacy Policy link is added after it)", "By sending this, you agree we may call, text or email you about your request. Message and data rates may apply."),
       f("thanksTitle", "3 · Message form — Thank-you message, title", "Thanks, we've got your message."),
       f("thanksText", "3 · Message form — Thank-you message, text", "We'll get back to you soon."),
       ...seoFields("contact"),
     ],
+  },
+
+  privacy: { collection: "PagePrivacy", title: "Page: Privacy Policy", slug: "privacy", fields: legalFields("privacy", privacy) },
+  terms: { collection: "PageTerms", title: "Page: Terms of Use", slug: "terms", fields: legalFields("terms", terms) },
+  accessibility: {
+    collection: "PageAccessibility",
+    title: "Page: Accessibility",
+    slug: "accessibility",
+    fields: legalFields("accessibility", accessibility),
   },
 } satisfies Record<string, PageDef>;
 

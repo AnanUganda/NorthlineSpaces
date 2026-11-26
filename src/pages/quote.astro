@@ -4,7 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import Title from "../components/Title.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
-import { quoteForm } from "../data/site";
+import { quoteForm, href } from "../data/site";
 import { getContent, getPage } from "../lib/content";
 
 
@@ -98,6 +98,7 @@ const { t } = page;
               <Button variant="accent" label={quoteForm.button} type="submit" />
             </div>
             <p class="form__note">{t("formNote")}</p>
+            <p class="form__note form__consent">{t("formConsent")} See our <a href={href("privacy")}>Privacy Policy</a>.</p>
             <p class="form__note" id="form-error" role="alert" style="color:#b4452c; display:none">
               Please fill in the required fields.
             </p>

@@ -23,7 +23,7 @@ const emails = [1, 2]
       <div class="split">
         <!-- Ways to reach us -->
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("waysLabel")} />
+          <Eyebrow no="02" label={t("waysLabel")} as="h2" />
           <div class="feature-list contact-list" data-reveal>
             {
               business.phone && (
@@ -76,7 +76,7 @@ const emails = [1, 2]
 
         <!-- Message form -->
         <div>
-          <Eyebrow no="03" label={t("formTitle")} />
+          <Eyebrow no="03" label={t("formTitle")} as="h2" />
           <form class="form" id="contact-form" novalidate data-reveal data-phone={business.phone}>
             <div class="hp" aria-hidden="true">
               <label for="website">Leave this empty</label>
@@ -107,6 +107,7 @@ const emails = [1, 2]
               <Button variant="accent" label="Send Message" type="submit" />
             </div>
             <p class="form__note">{t("formNote")}</p>
+            <p class="form__note form__consent">{t("formConsent")} See our <a href={href("privacy")}>Privacy Policy</a>.</p>
             <p class="form__note" id="contact-error" role="alert" style="color:#b4452c; display:none">
               Please fill in the required fields.
             </p>

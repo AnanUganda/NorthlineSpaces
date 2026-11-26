@@ -4,11 +4,13 @@ interface Props {
   no: string;
   label: string;
   class?: string;
+  /** Render as a heading where the label is the only title of its section. */
+  as?: "p" | "h2";
 }
-const { no, label, class: className = "" } = Astro.props;
+const { no, label, class: className = "", as: Tag = "p" } = Astro.props;
 ---
 
-<p class={`eyebrow ${className}`}>
+<Tag class={`eyebrow ${className}`}>
   <span class="eyebrow__no">({no})</span>
   <span>{label}</span>
-</p>
+</Tag>

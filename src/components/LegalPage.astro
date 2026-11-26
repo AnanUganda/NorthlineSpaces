@@ -1,0 +1,268 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "./PageHero.astro";
+import { getPage } from "../lib/content";
+import type { PageId } from "../data/pages";
+
+/**
+ * Shared layout for the Privacy Policy, Terms of Use and Accessibility pages.
+ * Text comes from the page's CMS entry; see src/data/legal.ts for the format.
+ */
+interface Props {
+  id: Extract<PageId, "privacy" | "terms" | "accessibility">;
+  slug: string;
+}
+const { id, slug } = Astro.props;
+const page = await getPage(id);
+const { t } = page;
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Escape, highlight [TO CONFIRM] placeholders, link emails/phones, bold a leading "Label." */
+const inline = (s: string) =>
+  esc(s)
+    .replace(/\[([A-Z0-9][^\]\n]*)\]/g, '<mark class="legal__todo" title="To confirm before publishing">$1</mark>')
+    .replace(/\b([\w.+-]+@[\w-]+\.[\w.]+)\b/g, '<a href="mailto:$1">$1</a>')
+    .replace(/\b(\d{3}-\d{3}-\d{4})\b/g, (m) => `<a href="tel:+1${m.replace(/\D/g, "")}">${m}</a>`);
+
+/** Blank line = paragraph, "- " lines = list, other line breaks kept. */
+const render = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      // Group consecutive "- " lines into a list; other lines into a paragraph.
+      const runs: { list: boolean; lines: string[] }[] = [];
+      for (const l of lines) {
+        const list = l.startsWith("- ");
+        const last = runs[runs.length - 1];
+        if (last && last.list === list) last.lines.push(list ? l.slice(2) : l);
+        else runs.push({ list, lines: [list ? l.slice(2) : l] });
+      }
+      return runs
+        .map((r) => {
+          if (r.list) return `<ul>${r.lines.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`;
+          // "Information you give us. When you…" → bold lead-in
+          const html = r.lines.map(inline).join("<br />");
+          return `<p>${html.replace(/^([A-Z][^.<]{2,40}\.)(\s)/, "<strong>$1</strong>$2")}</p>`;
+        })
+        .join("");
+    })
+    .join("");
+
+const sections = Array.from({ length: 20 }, (_, i) => i + 1)
+  .map((n) => ({ heading: t(`s${n}Heading`), text: t(`s${n}Text`) }))
+  .filter((s) => s.heading && s.text)
+  .map((s, i) => ({
+    ...s,
+    no: String(i + 1).padStart(2, "0"),
+    anchor: s.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+  }));
+---
+
+<Layout slug={slug}>
+  <PageHero page={page} />
+
+  <section class="section section--flush-top">
+    <div class="container legal">
+      <aside class="legal__toc" aria-label="On this page">
+        <p class="legal__toc-h">On this page</p>
+        <ol>
+          {sections.map((s) => <li><a href={`#${s.anchor}`}>{s.heading}</a></li>)}
+        </ol>
+      </aside>
+
+      <article class="legal__body">
+        <p class="legal__updated" set:html={inline(t("updated"))} />
+        {
+          t("summary") && (
+            <div class="legal__summary">
+              <p class="legal__summary-h">The short version</p>
+              <p set:html={inline(t("summary"))} />
+            </div>
+          )
+        }
+        {
+          sections.map((s) => (
+            <section class="legal__section" id={s.anchor}>
+              <h2 class="legal__h">
+                <span class="legal__no" aria-hidden="true">({s.no})</span>
+                {s.heading}
+              </h2>
+              <div class="legal__text" set:html={render(s.text)} />
+            </section>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 32px clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .legal__toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    padding-top: 6px;
+  }
+
+  .legal__toc-h,
+  .legal__summary-h {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-42);
+    margin-bottom: 16px;
+  }
+
+  .legal__toc ol {
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .legal__toc a {
+    color: var(--ink-60);
+    transition: color 0.25s var(--ease);
+  }
+
+  .legal__toc a:hover,
+  .legal__toc a:focus-visible {
+    color: var(--ink);
+  }
+
+  .legal__body {
+    max-width: 68ch;
+  }
+
+  .legal__updated {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .legal__summary {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(22px, 3vw, 32px);
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .legal__summary-h {
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .legal__summary p:last-child {
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .legal__section {
+    padding-block: clamp(28px, 3.5vw, 40px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+
+  .legal__h {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: clamp(21px, 2vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .legal__no {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--accent);
+    flex: none;
+  }
+
+  .legal__text {
+    color: var(--ink-60);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .legal__text :global(p + p),
+  .legal__text :global(p + ul),
+  .legal__text :global(ul + p) {
+    margin-top: 14px;
+  }
+
+  .legal__text :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .legal__text :global(ul) {
+    display: grid;
+    gap: 8px;
+    padding-left: 0;
+  }
+
+  .legal__text :global(li) {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .legal__text :global(li)::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .legal :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .legal__toc a {
+    text-decoration: none !important;
+  }
+
+  .legal :global(a[href^="tel:"]) {
+    white-space: nowrap;
+  }
+
+  /* Facts still to confirm: impossible to miss in review */
+  .legal :global(.legal__todo) {
+    background: #f6e3a1;
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .legal {
+      grid-template-columns: 1fr;
+    }
+    .legal__toc {
+      display: none;
+    }
+  }
+</style>

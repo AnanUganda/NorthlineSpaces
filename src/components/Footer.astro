@@ -52,6 +52,11 @@ const tel = business.phone.replace(/[^0-9+]/g, "");
 
     <div class="footer__bar">
       <span>&copy; {year} {business.name}</span>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href={href("privacy")}>Privacy</a>
+        <a href={href("terms")}>Terms</a>
+        <a href={href("accessibility")}>Accessibility</a>
+      </nav>
       <span class="footer__credit">
         Site by <a href="https://openbrands.studio" target="_blank" rel="noopener">Open Brands Studio</a>
       </span>

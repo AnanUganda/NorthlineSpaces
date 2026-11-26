@@ -9,8 +9,10 @@
 :root {
   --bg: #f3f0eb;
   --ink: #161412;
-  --ink-60: rgba(22, 20, 18, 0.6);
-  --ink-42: rgba(22, 20, 18, 0.42);
+  /* Text tiers on linen/white. Both pass WCAG AA for small text:
+     --ink-60 ≈ 5.8:1 (secondary), --ink-42 ≈ 4.6:1 (tertiary; name kept for history). */
+  --ink-60: rgba(22, 20, 18, 0.68);
+  --ink-42: rgba(22, 20, 18, 0.6);
   --ink-08: rgba(22, 20, 18, 0.08);
   --line: rgba(22, 20, 18, 0.16);
   --accent: #8a6742;
@@ -21,7 +23,8 @@
   --surface-dark: #161412;
   --on-dark: #f3f0eb;
   --on-dark-60: rgba(243, 240, 235, 0.6);
-  --on-dark-42: rgba(243, 240, 235, 0.42);
+  /* ≈ 4.9:1 on ink: small footer text still passes AA */
+  --on-dark-42: rgba(243, 240, 235, 0.5);
   --on-dark-line: rgba(243, 240, 235, 0.16);
 
   --font: "Inter", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -129,6 +132,12 @@ p {
 ::selection {
   background: var(--accent);
   color: var(--bg);
+}
+
+/* Browser-drawn surfaces carry the palette too */
+:root {
+  accent-color: var(--accent-strong);
+  caret-color: var(--accent);
 }
 
 :focus-visible {
@@ -509,6 +518,9 @@ main:has(> .section--white:last-child) + .cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  /* taller tap target without moving anything */
+  padding-block: 10px;
+  margin-block: -10px;
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.01em;
@@ -1682,7 +1694,7 @@ body.menu-open {
   right: 18px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-deep);
   background: var(--accent-soft);
   padding: 5px 10px;
   border-radius: var(--radius-pill);
@@ -1718,6 +1730,7 @@ body.menu-open {
 }
 
 .size__price {
+  font-variant-numeric: tabular-nums;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -2282,6 +2295,17 @@ body.menu-open {
   color: var(--on-dark);
 }
 
+.footer__legal {
+  display: flex;
+  gap: 20px;
+}
+
+.form__consent a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer__top {
   display: inline-flex;
   align-items: center;
@@ -2311,6 +2335,20 @@ body.menu-open {
   .footer__grid {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+  /* thumb-sized rows: 40px tall links, same visual rhythm */
+  .footer__col ul {
+    gap: 0;
+  }
+  .footer__col li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .footer__bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
   .footer__bar {
     flex-direction: column;
