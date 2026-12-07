@@ -1,0 +1,50 @@
+[
+ {
+  "id": "4b151c27-c132-4e6b-8415-e0d2fa4dbf15",
+  "field": "answer",
+  "old": "Most one-bedroom moves fit in an 8×12, two to three bedrooms in an 8×16, and larger homes in an 8×20. Not sure? We'll help you choose when we call.",
+  "new": "Most one-bedroom moves fit in an 8×12, two to three bedrooms in an 8×16, and larger homes in an 8×20. Not sure? Tell us what you're storing and we'll help you pick."
+ },
+ {
+  "id": "28c937da-73cd-4fe5-ad95-5cd27ab2913c",
+  "field": "answer",
+  "old": "Ask when we call. We're happy to arrange a look.",
+  "new": "Just ask, and we'll arrange a time for you to see one."
+ },
+ {
+  "id": "349620cd-8d62-4972-9d42-76ce3dacaf5c",
+  "field": "answer",
+  "old": "Units are month to month. We'll confirm any minimum when we call with your price.",
+  "new": "Rentals are month to month. We'll confirm any minimum with your quote."
+ },
+ {
+  "id": "5e8c50d6-f9f3-405e-b4c9-8d16b6c5c5ee",
+  "field": "answer",
+  "old": "Enough firm, level ground for the unit plus room for our truck to place it. Tell us about your driveway when we call and we'll confirm it fits.",
+  "new": "Enough firm, level ground for the unit, plus room for our truck to place it. Tell us about your driveway and we'll confirm it fits."
+ },
+ {
+  "id": "e1010d74-f6ea-4bce-ab1d-8f7bb926f97d",
+  "field": "answer",
+  "old": "Yes. Units lock securely, with a solid build that helps keep tools, furniture and belongings safe overnight.",
+  "new": "Yes. Units lock, and the solid build helps keep tools and belongings safe overnight."
+ },
+ {
+  "id": "55c8ad91-2e60-4477-bb20-6df76a140ff6",
+  "field": "answer",
+  "old": "Ask us. If you love it, we'll talk you through buying it.",
+  "new": "Ask us, and we'll talk you through buying it."
+ },
+ {
+  "id": "dc276c92-fcfd-4e76-a910-ab2b4da2de78",
+  "field": "title",
+  "old": "Can I move it once it's loaded?",
+  "new": "Can you move a loaded unit?"
+ },
+ {
+  "id": "dc276c92-fcfd-4e76-a910-ab2b4da2de78",
+  "field": "answer",
+  "old": "Yes. We can move it to your new home. We'll confirm distances when we quote.",
+  "new": "Some moving services are available by special request. Call us at {phone} to talk it through."
+ }
+]

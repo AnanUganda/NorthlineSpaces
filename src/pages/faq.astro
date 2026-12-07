@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Faq from "../components/Faq.astro";
@@ -12,11 +11,15 @@ const { faq } = await getContent();
 
 const page = await getPage("faq");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="faq">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
   >
     <Fragment slot="actions">
       <Button variant="accent" href={href("quote")} label="Get My Free Quote" />

@@ -9,26 +9,29 @@ import { getContent, getPage } from "../lib/content";
 const { business } = await getContent();
 const page = await getPage("contact");
 const { t } = page;
-const tel = business.phone.replace(/[^0-9+]/g, "");
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
+const digits = business.phone.replace(/\D/g, "");
+const tel = digits.length === 10 ? `+1${digits}` : `+${digits}`;
 const emails = [1, 2]
   .map((i) => ({ label: t(`email${i}Label`), address: t(`email${i}`) }))
   .filter((e) => e.address);
 ---
 
 <Layout slug="contact" cta={false}>
-  <PageHero page={page} />
+  <PageHero page={hero} no="" />
 
   <section class="section section--flush-top">
     <div class="container">
       <div class="split">
         <!-- Ways to reach us -->
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("waysLabel")} as="h2" />
+          <Eyebrow no="" label={t("waysLabel")} as="h2" />
           <div class="feature-list contact-list" data-reveal>
             {
               business.phone && (
                 <div class="feature">
-                  <span class="index">(A)</span>
                   <div>
                     <h3 class="feature__title">{t("callTitle")}</h3>
                     <p class="feature__desc"><a class="contact__link" href={`tel:${tel}`}>{business.phone}</a></p>
@@ -37,7 +40,6 @@ const emails = [1, 2]
               )
             }
             <div class="feature">
-              <span class="index">(B)</span>
               <div>
                 <h3 class="feature__title">Email</h3>
                 {
@@ -52,14 +54,12 @@ const emails = [1, 2]
               </div>
             </div>
             <div class="feature">
-              <span class="index">(C)</span>
               <div>
                 <h3 class="feature__title">{t("hoursTitle")}</h3>
                 <p class="feature__desc">{business.hours}. {t("hoursText")}</p>
               </div>
             </div>
             <div class="feature">
-              <span class="index">(D)</span>
               <div>
                 <h3 class="feature__title">{t("areaTitle")}</h3>
                 <p class="feature__desc">{t("areaText")}</p>
@@ -67,7 +67,7 @@ const emails = [1, 2]
             </div>
           </div>
           <p class="feature__desc mt-3">
-            <strong>{t("quoteLead")}</strong> {t("quoteText")}
+            <strong>{t("quoteLead")}</strong> {t("quoteNote")}
           </p>
           <div class="btn-row mt-2">
             <Button variant="accent" href={href("quote")} label="Get My Free Quote" size="sm" />
@@ -76,7 +76,7 @@ const emails = [1, 2]
 
         <!-- Message form -->
         <div>
-          <Eyebrow no="03" label={t("formTitle")} as="h2" />
+          <Eyebrow no="" label={t("formTitle")} as="h2" />
           <form class="form" id="contact-form" novalidate data-reveal data-phone={business.phone}>
             <div class="hp" aria-hidden="true">
               <label for="website">Leave this empty</label>
@@ -106,7 +106,7 @@ const emails = [1, 2]
             <div class="btn-row">
               <Button variant="accent" label="Send Message" type="submit" />
             </div>
-            <p class="form__note">{t("formNote")}</p>
+            <p class="form__note">{t("formPrivacy")}</p>
             <p class="form__note form__consent">{t("formConsent")} See our <a href={href("privacy")}>Privacy Policy</a>.</p>
             <p class="form__note" id="contact-error" role="alert" style="color:#b4452c; display:none">
               Please fill in the required fields.
@@ -130,7 +130,7 @@ const emails = [1, 2]
   }
   .contact-list :global(.feature),
   .contact-list :global(.feature + .feature) {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 1fr;
     grid-template-rows: auto;
     gap: 16px;
     padding: 22px 0;

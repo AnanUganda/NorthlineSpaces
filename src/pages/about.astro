@@ -2,8 +2,6 @@
 import Img from "../components/Img.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
@@ -13,13 +11,16 @@ import { getContent, getPage } from "../lib/content";
 const { business } = await getContent();
 const page = await getPage("about");
 const { t } = page;
-const home = await getPage("home"); // the three beliefs are edited on Page: Home
 const ownerPhoto = page.image("ownerPhoto");
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="about">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.estateAerial}
     alt="Aerial view of a Northline unit on the paved courtyard of a hillside estate at golden hour"
   >
@@ -34,8 +35,7 @@ const ownerPhoto = page.image("ownerPhoto");
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("storyLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("storyHeading")} accent={t("storyAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("startHeading")}</h2>
         </div>
         <div class="prose">
           <figure class="owner" data-reveal="scale">
@@ -56,9 +56,9 @@ const ownerPhoto = page.image("ownerPhoto");
             </figcaption>
           </figure>
 
-          <p class="intro mb-4" data-reveal>{t("storyIntro")}</p>
-          <p class="lede" data-reveal style="--delay: 60ms">{t("storyText1")}</p>
-          <p class="lede" data-reveal style="--delay: 120ms">{t("storyText2")}</p>
+          <p class="intro mb-4" data-reveal>{t("start1")}</p>
+          <p class="lede" data-reveal style="--delay: 60ms">{t("start2")}</p>
+          <p class="lede" data-reveal style="--delay: 120ms">{t("start3")}</p>
         </div>
       </div>
     </div>
@@ -69,19 +69,15 @@ const ownerPhoto = page.image("ownerPhoto");
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="03" label={t("beliefsLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("beliefsHeading")} accent={t("beliefsAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("valuesHeading")}</h2>
         </div>
       </div>
       <div class="feature-list" data-reveal>
         {
           [1, 2, 3].map((i) => (
-            <div class="feature">
-              <span class="index">(0{i})</span>
-              <div>
-                <h3 class="feature__title">{home.t(`belief${i}Title`)}</h3>
-                <p class="feature__desc">{home.t(`belief${i}Text`)}</p>
-              </div>
+            <div class="feature feature--plain">
+              <h3 class="feature__title">{t(`value${i}Title`)}</h3>
+              <p class="feature__desc">{t(`value${i}Text`)}</p>
             </div>
           ))
         }
@@ -97,9 +93,8 @@ const ownerPhoto = page.image("ownerPhoto");
     <div class="container">
       <div class="split split--even" style="align-items: center">
         <div>
-          <Eyebrow no="04" label={t("nameLabel")} />
-          <h2 class="h2 mb-3" data-reveal><Title head={t("nameHeading")} accent={t("nameAccent")} /></h2>
-          <p class="lede muted mb-3" data-reveal style="--delay: 80ms">{t("nameText")}</p>
+          <h2 class="h2 mb-3" data-reveal>{t("starHeading")}</h2>
+          <p class="lede muted mb-3" data-reveal style="--delay: 80ms">{t("starText")}</p>
           <div data-reveal style="--delay: 140ms">
             <Button href={href("quote")} label="Get My Free Quote" variant="light" />
           </div>

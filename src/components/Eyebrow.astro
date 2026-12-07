@@ -11,6 +11,6 @@ const { no, label, class: className = "", as: Tag = "p" } = Astro.props;
 ---
 
 <Tag class={`eyebrow ${className}`}>
-  <span class="eyebrow__no">({no})</span>
+  {no && <span class="eyebrow__no">({no})</span>}
   <span>{label}</span>
 </Tag>
