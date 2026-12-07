@@ -2023,6 +2023,16 @@ body.menu-open {
   gap: 40px;
 }
 
+.feature--plain {
+  grid-template-rows: auto;
+  align-content: start;
+  gap: 0;
+}
+
+.feature--plain > .btn {
+  justify-self: start;
+}
+
 .feature:last-child {
   border-right: 0;
 }

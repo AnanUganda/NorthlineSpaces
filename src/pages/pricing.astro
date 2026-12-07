@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import SizeTable from "../components/SizeTable.astro";
@@ -12,11 +10,15 @@ import { getPage } from "../lib/content";
 
 const page = await getPage("pricing");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="pricing">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.unitStudioFront}
     alt="Front elevation of a Northline storage unit"
   >
@@ -31,10 +33,9 @@ const { t } = page;
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="02" label={t("rentLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("rentHeading")} accent={t("rentAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("rentTitle")}</h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("rentText")}</p>
+        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("rentNote")}</p>
       </div>
       <SizeTable mode="rent" />
     </div>
@@ -45,12 +46,11 @@ const { t } = page;
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="03" label={t("buyLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("buyHeading")} accent={t("buyAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("buyTitle")}</h2>
         </div>
         <div class="section-head__aside" data-reveal style="--delay: 80ms">
-          <p class="lede mb-2">{t("buyText")}</p>
-          <a class="link" href={href("buy")}>{t("buyLink")} <Icon name="arrow-right" /></a>
+          <p class="lede mb-2">{t("buyNote")}</p>
+          <a class="link" href={href("buy")}>{t("buyMore")} <Icon name="arrow-right" /></a>
         </div>
       </div>
       <SizeTable mode="buy" />
@@ -61,23 +61,17 @@ const { t } = page;
   <section class="section section--flush-top">
     <div class="container">
       <div class="feature-list feature-list--2" data-reveal>
-        <div class="feature">
-          <span class="index">(04)</span>
-          <div>
-            <h3 class="feature__title">{t("deliveryTitle")}</h3>
-            <p class="feature__desc mb-2"><strong>{t("deliveryNearLead")}</strong> {t("deliveryNearText")}</p>
-            <p class="feature__desc"><strong>{t("deliveryFarLead")}</strong> {t("deliveryFarText")}</p>
-          </div>
+        <div class="feature feature--plain">
+          <h3 class="feature__title">{t("deliveryTitle")}</h3>
+          <p class="feature__desc mb-2"><strong>{t("deliveryNearLead")}</strong> {t("deliveryNearText")}</p>
+          <p class="feature__desc"><strong>{t("deliveryFarLead")}</strong> {t("deliveryFarText")}</p>
         </div>
-        <div class="feature">
-          <span class="index">(05)</span>
-          <div>
-            <h3 class="feature__title">{t("includedTitle")}</h3>
-            <ul class="feature__desc" style="display: grid; gap: 8px">
-              {[1, 2, 3, 4].map((i) => t(`included${i}`)).filter(Boolean).map((x) => <li>— {x}</li>)}
-            </ul>
-            {t("upgradeText") && <p class="feature__desc mt-2"><strong>{t("upgradeLead")}</strong> {t("upgradeText")}</p>}
-          </div>
+        <div class="feature feature--plain">
+          <h3 class="feature__title">{t("alwaysTitle")}</h3>
+          <ul class="feature__desc" style="display: grid; gap: 8px">
+            {[1, 2, 3].map((i) => t(`always${i}`)).filter(Boolean).map((x) => <li>— {x}</li>)}
+          </ul>
+          {t("upgradeText") && <p class="feature__desc mt-2"><strong>{t("upgradeLead")}</strong> {t("upgradeText")}</p>}
         </div>
       </div>
     </div>

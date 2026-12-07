@@ -2,8 +2,6 @@
 import Img from "../components/Img.astro";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import SizeTable from "../components/SizeTable.astro";
@@ -14,13 +12,17 @@ const { features } = await getContent();
 
 const page = await getPage("unit");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="unit">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.unitOpenInterior}
-    alt="A Northline unit with its roll-up door open, showing the lit, wood-lined, insulated interior"
+    alt="A Northline unit with its roll-up door open, showing the wood-lined, insulated interior"
   >
     <Fragment slot="actions">
       <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
@@ -28,17 +30,16 @@ const { t } = page;
     </Fragment>
   </PageHero>
 
-  <!-- Designed for beautiful homes -->
+  <!-- How it looks -->
   <section class="section">
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("designLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("designHeading")} accent={t("designAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("looksHeading")}</h2>
         </div>
         <div>
-          <p class="intro mb-4" data-reveal>{t("designIntro")}</p>
-          <p class="lede mb-4" data-reveal style="--delay: 80ms">{t("designText")}</p>
+          <p class="intro mb-2" data-reveal>{t("looksIntro")}</p>
+          <p class="lede mb-4" data-reveal style="--delay: 80ms">{t("looksText")}</p>
           <div class="media media--4x3 media--hover" data-reveal="scale">
             <Img src={images.detailBadgeTrim} alt="Close-up of the cedar-tone trim, fasteners and Northline badge" widths={[700, 1100, 1500]} sizes="(max-width: 860px) 100vw, 700px" format="webp" quality={72} />
           </div>
@@ -52,13 +53,12 @@ const { t } = page;
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="03" label={t("insulatedLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("insulatedHeading")} accent={t("insulatedAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("warmHeading")}</h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("insulatedText")}</p>
+        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("warmText")}</p>
       </div>
       <div class="reasons" data-reveal>
-        {[1, 2, 3, 4].map((i) => t(`protect${i}`)).filter(Boolean).map((x) => <div class="reason"><span>{x}</span></div>)}
+        {[1, 2, 3, 4].map((i) => t(`warm${i}`)).filter(Boolean).map((x) => <div class="reason"><span>{x}</span></div>)}
       </div>
     </div>
   </section>
@@ -68,12 +68,11 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="04" label={t("featuresLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("featuresHeading")} accent={t("featuresAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("featuresTitle")}</h2>
         </div>
         <table class="table table--2" data-reveal>
           <thead>
-            <tr><th>Feature</th><th>What it means for you</th></tr>
+            <tr><th>Feature</th><th>Why it matters</th></tr>
           </thead>
           <tbody>
             {features.map((f) => <tr><td>{f.feature}</td><td>{f.benefit}</td></tr>)}
@@ -88,25 +87,23 @@ const { t } = page;
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="05" label={t("sizesLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("sizesHeading")} accent={t("sizesAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("sizesTitle")}</h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("sizesText")}</p>
+        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("sizesNote")}</p>
       </div>
       <SizeTable mode="both" />
     </div>
   </section>
 
-  <!-- Placed with care -->
+  <!-- Delivery -->
   <section class="section section--flush-top">
     <div class="container">
       <div class="split">
         <div>
-          <Eyebrow no="06" label={t("placedLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("placedHeading")} accent={t("placedAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("deliveryTitle")}</h2>
         </div>
         <div>
-          <p class="lede mb-3" data-reveal>{t("placedText")}</p>
+          <p class="lede mb-3" data-reveal>{t("deliveryText")}</p>
           <div data-reveal style="--delay: 80ms">
             <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
           </div>

@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import { images, href } from "../data/site";
@@ -10,11 +8,15 @@ import { getPage } from "../lib/content";
 
 const page = await getPage("jobsite");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="jobsite-storage">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.unitStudioAngle}
     alt="Three-quarter view of a Northline unit showing the window and walk-in side door"
   >
@@ -28,11 +30,10 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("prosLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("prosHeading")} accent={t("prosAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("crewHeading")}</h2>
         </div>
         <div class="reasons" data-reveal>
-          {[1, 2, 3, 4, 5].map((i) => <div class="reason"><span><strong>{t(`reason${i}Lead`)}</strong> {t(`reason${i}Text`)}</span></div>)}
+          {[1, 2, 3, 4].map((i) => <div class="reason"><span><strong>{t(`crew${i}Lead`)}</strong> {t(`crew${i}Text`)}</span></div>)}
         </div>
       </div>
     </div>
@@ -42,11 +43,10 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div>
-          <Eyebrow no="03" label={t("termsLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("termsHeading")} accent={t("termsAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("termsTitle")}</h2>
         </div>
         <div>
-          <p class="lede mb-3" data-reveal>{t("termsText")}</p>
+          <p class="lede mb-3" data-reveal>{t("termsNote")}</p>
           <div data-reveal style="--delay: 80ms">
             <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
           </div>

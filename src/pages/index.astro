@@ -1,7 +1,6 @@
 ---
 import Img from "../components/Img.astro";
 import Layout from "../layouts/Layout.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Title from "../components/Title.astro";
@@ -10,34 +9,32 @@ import { getContent, getPage } from "../lib/content";
 
 const content = await getContent();
 const { business } = content;
-const { t, items, image } = await getPage("home");
+const { t, image } = await getPage("home");
 
 const n3 = [1, 2, 3];
 const n4 = [1, 2, 3, 4];
 const icons = ["clock", "tag", "shield", "thermo"] as const;
 
 const stats = n4.map((i) => ({
-  no: `0${i}`,
   value: t(`stat${i}Value`),
   unit: i === 1 ? t("stat1Unit") : "",
   label: t(`stat${i}Label`),
-  sub: t(`stat${i}Sub`),
+  sub: i === 4 ? t("stat4Note") : t(`stat${i}Sub`),
   icon: icons[i - 1],
 }));
 
-// Service cards: the copy comes from the CMS (fields keyed by the card's original
-// position); slug + photo stay with the code. Moving is by special request only,
-// so it isn't featured here; it stays reachable from the menu and footer.
+// Use-case cards: titles come from the CMS (fields keyed by the card's original
+// position), the short text from use{n}Text; slug + photo stay with the code.
+// Moving is by special request only, so it isn't featured here.
 const services = audiences
-  .map((a, i) => ({
-    ...a,
-    title: t(`service${i + 1}Title`),
-    short: t(`service${i + 1}Short`),
-    blurb: t(`service${i + 1}Text`),
-    tags: items(`service${i + 1}Tags`),
-  }))
+  .map((a, i) => ({ ...a, n: i + 1 }))
   .filter((a) => a.slug !== "moving")
-  .map((a, i) => ({ ...a, index: "ABCD"[i] }));
+  .map((a) => ({
+    ...a,
+    title: t(`service${a.n}Title`),
+    short: t(`service${a.n}Short`),
+    blurb: t(`use${a.n}Text`),
+  }));
 const heroImage = image("heroImage");
 
 ---
@@ -77,7 +74,7 @@ const heroImage = image("heroImage");
           </span>
           <Title head={t("heroHeadline")} accent={t("heroAccent")} />
         </h1>
-        <p class="hero__sub" data-reveal style="--delay: 450ms">{t("heroSub")}</p>
+        <p class="hero__sub" data-reveal style="--delay: 450ms">{t("heroLine")}</p>
         <div class="btn-row hero__actions" data-reveal style="--delay: 560ms">
           <Button href={href("quote")} label="Get My Free Quote" variant="accent" />
           <a class="link" href={href("pricing")}>See pricing <Icon name="arrow-right" /></a>
@@ -100,10 +97,7 @@ const heroImage = image("heroImage");
         {
           services.map((a) => (
             <a href={href(a.slug)}>
-              <span class="hero__strip-label">
-                <span class="index">({a.index})</span>
-                {a.short}
-              </span>
+              <span class="hero__strip-label">{a.short}</span>
               <Icon name="arrow-up-right" class="hero__strip-arrow" />
             </a>
           ))
@@ -112,22 +106,20 @@ const heroImage = image("heroImage");
     </div>
   </section>
 
-  <!-- ===================== The guide ===================== -->
+  <!-- ===================== Intro + facts ===================== -->
   <section class="section section--white">
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="01" label={t("aboutLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("aboutHeading")} accent={t("aboutAccent")} /></h2>
+          <h2 class="h2" data-reveal><Title head={t("introHeading")} accent={t("introAccent")} /></h2>
         </div>
-        <p class="intro" data-reveal>{t("aboutText")}</p>
+        <p class="intro" data-reveal>{t("introText")}</p>
       </div>
 
       <div class="stats mt-5" data-reveal>
         {
           stats.map((s) => (
             <div class="stat">
-              <span class="stat__no">{s.no}</span>
               <Icon name={s.icon} class="stat__icon" />
               <div class="stat__value">
                 {s.value}
@@ -144,15 +136,13 @@ const heroImage = image("heroImage");
     </div>
   </section>
 
-  <!-- ===================== Services ===================== -->
+  <!-- ===================== Uses ===================== -->
   <section class="section section--flush-top">
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="02" label={t("servicesLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("servicesHeading")} accent={t("servicesAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("usesHeading")}</h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("servicesIntro")}</p>
       </div>
 
       <div class="svc" data-reveal>
@@ -160,18 +150,13 @@ const heroImage = image("heroImage");
           services.map((a, i) => (
             <article class:list={["svc__item", { "is-open": i === 0 }]} tabindex="0" aria-label={a.title}>
               <Img src={a.image} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 860px) 100vw, 900px" format="webp" quality={70} />
-              <div class="svc__collapsed">
-                <span>
-                  <span class="index">({a.index})</span>
-                  {a.title}
-                </span>
+              <div class="svc__collapsed" aria-hidden="true">
+                <span>{a.title}</span>
               </div>
               <div class="svc__open">
-                <span class="svc__tag">({a.index})</span>
                 <h3 class="svc__title">{a.title}</h3>
                 <p class="svc__desc">{a.blurb}</p>
                 <div class="svc__foot">
-                  <span>{a.tags.join(" · ")}</span>
                   <a class="link" href={href(a.slug)}>
                     Explore <Icon name="arrow-right" />
                   </a>
@@ -184,13 +169,12 @@ const heroImage = image("heroImage");
     </div>
   </section>
 
-  <!-- ===================== The unit ===================== -->
+  <!-- ===================== Reasons ===================== -->
   <section class="section section--white">
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="03" label={t("unitLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("unitHeading")} accent={t("unitAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("reasonsHeading")}</h2>
         </div>
         <div class="section-head__aside" data-reveal style="--delay: 80ms">
           <a class="link" href={href("unit")}>See the unit <Icon name="arrow-right" /></a>
@@ -200,12 +184,9 @@ const heroImage = image("heroImage");
       <div class="feature-list" data-reveal>
         {
           n3.map((i) => (
-            <div class="feature">
-              <span class="index">(0{i})</span>
-              <div>
-                <h3 class="feature__title">{t(`benefit${i}Title`)}</h3>
-                <p class="feature__desc">{t(`benefit${i}Text`)}</p>
-              </div>
+            <div class="feature feature--plain">
+              <h3 class="feature__title">{t(`reason${i}Title`)}</h3>
+              <p class="feature__desc">{t(`reason${i}Text`)}</p>
             </div>
           ))
         }
@@ -221,11 +202,9 @@ const heroImage = image("heroImage");
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="04" label={t("stepsLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("stepsHeading")} accent={t("stepsAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("howHeading")}</h2>
         </div>
         <div class="section-head__aside" data-reveal style="--delay: 80ms">
-          <p class="lede muted mb-2">{t("stepsText")}</p>
           <Button href={href("quote")} label="Get My Free Quote" variant="light" size="sm" />
         </div>
       </div>
@@ -237,8 +216,8 @@ const heroImage = image("heroImage");
               <span class="step__no">
                 <Icon name="arrow-right" /> 0{i}.
               </span>
-              <h3 class="step__title">{t(`step${i}Title`)}</h3>
-              <p class="step__desc">{t(`step${i}Text`)}</p>
+              <h3 class="step__title">{t(`how${i}Title`)}</h3>
+              <p class="step__desc">{t(`how${i}Text`)}</p>
             </div>
           ))
         }

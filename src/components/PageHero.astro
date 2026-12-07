@@ -26,7 +26,7 @@ const cmsImage = page.image("heroImage");
       <div>
         <h1 class="h1 page-hero__title words" data-words>
           <span class="eyebrow h1-kicker" data-static>
-            <span class="eyebrow__no" aria-hidden="true">({no})</span>
+            {no && <span class="eyebrow__no" aria-hidden="true">({no})</span>}
             <span>{page.t("heroKeyword")}</span>
           </span>
           <Title head={page.t("heroHeadline")} accent={page.t("heroAccent")} />

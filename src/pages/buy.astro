@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import SizeTable from "../components/SizeTable.astro";
@@ -12,11 +10,15 @@ import { getPage } from "../lib/content";
 
 const page = await getPage("buy");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="buy">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.gardenWorkshop}
     alt="A Northline unit in a backyard garden with its side door open on a tidy workshop"
   >
@@ -30,11 +32,10 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("usesLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("usesHeading")} accent={t("usesAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("ownHeading")}</h2>
         </div>
         <div class="reasons" data-reveal>
-          {[1, 2, 3, 4, 5].map((i) => t(`use${i}`)).filter(Boolean).map((x) => <div class="reason"><span>{x}</span></div>)}
+          {[1, 2, 3, 4, 5].map((i) => t(`own${i}`)).filter(Boolean).map((x) => <div class="reason"><span>{x}</span></div>)}
         </div>
       </div>
     </div>
@@ -44,10 +45,9 @@ const { t } = page;
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="03" label={t("pricesLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("pricesHeading")} accent={t("pricesAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("pricesTitle")}</h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("pricesText")}</p>
+        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("pricesNote")}</p>
       </div>
       <SizeTable mode="buy" />
     </div>
@@ -56,28 +56,13 @@ const { t } = page;
   <section class="section section--flush-top">
     <div class="container">
       <div class="feature-list" data-reveal>
-        <div class="feature">
-          <span class="index">(04)</span>
-          <div>
-            <h3 class="feature__title">{t("extra1Title")}</h3>
-            <p class="feature__desc">{t("extra1Text")}</p>
+        {[1, 2, 3].map((i) => (
+          <div class="feature feature--plain">
+            <h3 class="feature__title">{t(`note${i}Title`)}</h3>
+            <p class:list={["feature__desc", { "mb-2": i === 3 }]}>{t(`note${i}Text`)}</p>
+            {i === 3 && <Button variant="accent" href={href("quote")} label="Get My Free Quote" size="sm" />}
           </div>
-        </div>
-        <div class="feature">
-          <span class="index">(05)</span>
-          <div>
-            <h3 class="feature__title">{t("extra2Title")}</h3>
-            <p class="feature__desc">{t("extra2Text")}</p>
-          </div>
-        </div>
-        <div class="feature">
-          <span class="index">(06)</span>
-          <div>
-            <h3 class="feature__title">{t("extra3Title")}</h3>
-            <p class="feature__desc mb-2">{t("extra3Text")}</p>
-            <Button variant="accent" href={href("quote")} label="Get My Free Quote" size="sm" />
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>

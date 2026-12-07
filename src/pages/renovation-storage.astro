@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import { images, href } from "../data/site";
@@ -11,11 +9,15 @@ import { getPage } from "../lib/content";
 
 const page = await getPage("renovation");
 const { t } = page;
+// Dec 2026 copy pass: the hero's new wording lives in top* fields (keyword unchanged).
+const heroKeys: Record<string, string> = { heroHeadline: "topHeadline", heroAccent: "topAccent", heroSub: "topText" };
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key) };
 ---
 
 <Layout slug="renovation-storage">
   <PageHero
-    page={page}
+    page={hero}
+    no=""
     image={images.renovationLoaded}
     alt="A loaded Northline unit on the driveway of a home mid-renovation, furniture wrapped and protected inside"
   >
@@ -29,11 +31,10 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="02" label={t("whyLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("whyHeading")} accent={t("whyAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("helpHeading")}</h2>
         </div>
         <div class="reasons" data-reveal>
-          {[1, 2, 3, 4].map((i) => <div class="reason"><span><strong>{t(`reason${i}Lead`)}</strong> {t(`reason${i}Text`)}</span></div>)}
+          {[1, 2, 3].map((i) => <div class="reason"><span><strong>{t(`help${i}Lead`)}</strong> {t(`help${i}Text`)}</span></div>)}
         </div>
       </div>
     </div>
@@ -43,10 +44,9 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div>
-          <Eyebrow no="03" label={t("bizLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("bizHeading")} accent={t("bizAccent")} /></h2>
+          <h2 class="h2" data-reveal>{t("bizTitle")}</h2>
         </div>
-        <p class="lede" data-reveal style="--delay: 80ms">{t("bizText")}</p>
+        <p class="lede" data-reveal style="--delay: 80ms">{t("bizNote")}</p>
       </div>
     </div>
   </section>
@@ -55,14 +55,13 @@ const { t } = page;
     <div class="container">
       <div class="split">
         <div class="split__sticky">
-          <Eyebrow no="04" label={t("howLabel")} />
-          <h2 class="h2 mb-3" data-reveal><Title head={t("howHeading")} accent={t("howAccent")} /></h2>
+          <h2 class="h2 mb-3" data-reveal>{t("stepsTitle")}</h2>
           <div data-reveal style="--delay: 80ms">
             <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
           </div>
         </div>
         <ol class="how" data-reveal>
-          {[1, 2, 3, 4].map((i) => t(`how${i}`)).filter(Boolean).map((x) => <li>{x}</li>)}
+          {[1, 2, 3, 4].map((i) => t(`step${i}`)).filter(Boolean).map((x) => <li>{x}</li>)}
         </ol>
       </div>
     </div>
