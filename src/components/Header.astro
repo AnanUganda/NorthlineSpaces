@@ -2,7 +2,7 @@
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import Button from "./Button.astro";
-import { nav, headerLinks, href, business } from "../data/site";
+import { nav, headerLinks, headerUses, href, business } from "../data/site";
 
 /**
  * Sticky header + full-screen menu overlay.
@@ -15,9 +15,13 @@ interface Props {
 }
 const { light = false, current = "" } = Astro.props;
 
-const inline = headerLinks
-  .map((slug) => nav.find((n) => n.slug === slug))
-  .filter(Boolean) as typeof nav;
+const bySlug = (slug: string) => nav.find((n) => n.slug === slug)!;
+const inline = headerLinks.map(bySlug);
+const uses = headerUses.map(bySlug);
+const secondary = nav.filter((n) => n.secondary);
+const usesCurrent = headerUses.includes(current) || secondary.some((n) => n.slug === current);
+// "Storage for" sits after Pricing
+const usesAt = headerLinks.indexOf("pricing") + 1;
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -33,13 +37,35 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
     <div class="header__nav">
       <nav class="header__links" aria-label="Primary">
-        {
-          inline.map((item) => (
-            <a href={href(item.slug)} aria-current={current === item.slug ? "page" : undefined}>
-              {item.short ?? item.label}
-            </a>
-          ))
-        }
+        {inline.slice(0, usesAt).map((item) => (
+          <a href={href(item.slug)} aria-current={current === item.slug ? "page" : undefined}>
+            {item.short ?? item.label}
+          </a>
+        ))}
+        <div class="drop" id="uses-drop">
+          <button
+            class:list={["drop__btn", { "is-current": usesCurrent }]}
+            type="button"
+            aria-expanded="false"
+            aria-controls="uses-panel"
+          >
+            Storage for
+            <svg class="drop__chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="drop__panel" id="uses-panel">
+            {uses.map((item) => (
+              <a href={href(item.slug)} aria-current={current === item.slug ? "page" : undefined}>{item.label}</a>
+            ))}
+            {secondary.map((item) => (
+              <a class="drop__minor" href={href(item.slug)} aria-current={current === item.slug ? "page" : undefined}>{item.label}</a>
+            ))}
+          </div>
+        </div>
+        {inline.slice(usesAt).map((item) => (
+          <a href={href(item.slug)} aria-current={current === item.slug ? "page" : undefined}>
+            {item.short ?? item.label}
+          </a>
+        ))}
       </nav>
 
       <!-- Desktop: the main CTA. Mobile: the menu trigger (hamburger → ×). -->
@@ -67,7 +93,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <div></div>
   <nav class="container menu__links" aria-label="All pages">
     {
-      nav.map((item, i) => (
+      nav.filter((n) => !n.secondary).map((item, i) => (
         <a
           class="menu__link"
           href={href(item.slug)}
@@ -81,7 +107,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
     }
   </nav>
   <div class="container menu__foot">
-    <span>{business.name} · {business.town}, {business.state}</span>
+    <span>
+      {business.name} · {business.town}, {business.state}
+      {secondary.map((item) => (
+        <> · <a class="menu__minor" href={href(item.slug)}>{item.label}</a></>
+      ))}
+    </span>
     <Button variant="accent" href={href("quote")} label="Get My Free Quote" size="sm" />
   </div>
 </div>

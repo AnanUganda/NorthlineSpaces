@@ -1,77 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
-import Title from "../components/Title.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import { images, href } from "../data/site";
-import { getPage } from "../lib/content";
+import { getContent, getPage } from "../lib/content";
 
-
+/*
+ * Moving is available by special request only (Jonathan Hurst, Nov 30): no packages,
+ * no full-service promises, no mileage pitch, and no quote-form preset. The page keeps
+ * its URL and points people to a phone call.
+ */
+const { business } = await getContent();
 const page = await getPage("moving");
 const { t } = page;
+const tel = `tel:+1${business.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`;
+
+// PageHero reads the standard hero keys; this page's hero lives in the request* fields.
+const heroKeys: Record<string, string> = {
+  heroKeyword: "requestKeyword",
+  heroHeadline: "requestHeadline",
+  heroAccent: "requestAccent",
+  heroSub: "requestNote",
+};
+const hero = { ...page, t: (key: string) => t(heroKeys[key] ?? key), image: () => undefined };
 ---
 
 <Layout slug="moving">
   <PageHero
-    page={page}
+    page={hero}
     image={images.unitOpenInterior}
     alt="A Northline unit with the roll-up door open, ready to load at ground level"
   >
     <Fragment slot="actions">
-      <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
-      <a class="link" href={href("pricing")}>See pricing <Icon name="arrow-right" /></a>
+      {business.phone && <Button variant="accent" href={tel} label={t("requestCall")} icon="arrow-up-right" />}
     </Fragment>
   </PageHero>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <Eyebrow no="02" label={t("waysLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("waysHeading")} accent={t("waysAccent")} /></h2>
-        </div>
-      </div>
-      <table class="table" data-reveal>
-        <thead>
-          <tr><th></th><th>{t("waysColA")}</th><th>{t("waysColB")}</th></tr>
-        </thead>
-        <tbody>
-          {[1, 2, 3, 4].map((i) => <tr><td>{t(`row${i}Label`)}</td><td>{t(`row${i}A`)}</td><td>{t(`row${i}B`)}</td></tr>)}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section section--white">
-    <div class="container">
-      <div class="split">
-        <div class="split__sticky">
-          <Eyebrow no="03" label={t("whyLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("whyHeading")} accent={t("whyAccent")} /></h2>
-        </div>
-        <div class="reasons" data-reveal>
-          {[1, 2, 3, 4].map((i) => <div class="reason"><span><strong>{t(`reason${i}Lead`)}</strong> {t(`reason${i}Text`)}</span></div>)}
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--flush-top">
     <div class="container">
-      <div class="split">
-        <div>
-          <Eyebrow no="04" label={t("distanceLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("distanceHeading")} accent={t("distanceAccent")} /></h2>
-        </div>
-        <div>
-          <p class="lede mb-3" data-reveal>{t("distanceText")}</p>
-          <div data-reveal style="--delay: 80ms">
-            <Button variant="accent" href={href("quote")} label="Get My Free Quote" />
-          </div>
-        </div>
-      </div>
+      <p class="lede moving__storage" data-reveal>
+        <strong>{t("requestStorageLead")}</strong> {t("requestStorageText")}
+        <a class="link" href={href("pricing")}>See storage pricing <Icon name="arrow-right" /></a>
+      </p>
     </div>
   </section>
 </Layout>
+
+<style>
+  .moving__storage {
+    max-width: 52ch;
+  }
+  .moving__storage strong {
+    color: var(--ink);
+  }
+  .moving__storage .link {
+    margin-top: 12px;
+    display: flex;
+    width: fit-content;
+  }
+</style>

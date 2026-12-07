@@ -67,7 +67,7 @@ const business_ld = {
   })),
 };
 
-const faqItems = slug === "faq" ? faq.flatMap((g) => g.items) : slug === "" ? homeFaq : [];
+const faqItems = slug === "faq" ? faq.flatMap((g) => g.items) : [];
 const faq_ld = faqItems.length
   ? {
       "@context": "https://schema.org",
@@ -159,6 +159,31 @@ const faq_ld = faqItems.length
         if (e.key === "Escape") setMenu(false);
       });
       menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+      /* The menu button is hidden on wide screens: don't leave the overlay stuck open after a resize */
+      window.matchMedia("(min-width: 1041px)").addEventListener("change", (e) => {
+        if (e.matches) setMenu(false);
+      });
+
+      /* Header "Storage for" menu: click/Enter toggles, Escape or outside click closes */
+      const drop = document.getElementById("uses-drop");
+      const dropBtn = drop?.querySelector<HTMLButtonElement>(".drop__btn");
+      const setDrop = (open: boolean) => {
+        drop?.classList.toggle("is-open", open);
+        dropBtn?.setAttribute("aria-expanded", String(open));
+      };
+      dropBtn?.addEventListener("click", () => setDrop(!drop?.classList.contains("is-open")));
+      document.addEventListener("click", (e) => {
+        if (drop && !drop.contains(e.target as Node)) setDrop(false);
+      });
+      drop?.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drop.classList.contains("is-open")) {
+          setDrop(false);
+          dropBtn?.focus();
+        }
+      });
+      drop?.addEventListener("focusout", (e) => {
+        if (!drop.contains(e.relatedTarget as Node)) setDrop(false);
+      });
 
       /* Word-by-word headline reveal: wrap words, keep <em>/<br> intact */
       const wrapWords = (root: Node, counter: { i: number }): Node => {

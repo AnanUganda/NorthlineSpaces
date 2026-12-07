@@ -42,24 +42,29 @@ export const images = {
  */
 export const href = (slug: string): string => (slug === "" ? "/" : `/${slug}`);
 
-export type NavItem = { slug: string; label: string; short?: string };
+/** `secondary` pages stay reachable (menu foot, footer) but aren't featured. */
+export type NavItem = { slug: string; label: string; short?: string; secondary?: boolean };
 
 export const nav: NavItem[] = [
   { slug: "", label: "Home" },
   { slug: "unit", label: "The Unit" },
   { slug: "pricing", label: "Pricing" },
   { slug: "renovation-storage", label: "Renovation Storage", short: "Renovation" },
-  { slug: "moving", label: "Moving" },
   { slug: "jobsite-storage", label: "Jobsite Storage", short: "Jobsite" },
   { slug: "buy", label: "Buy a Unit" },
   { slug: "about", label: "About" },
   { slug: "faq", label: "FAQ" },
   { slug: "contact", label: "Contact" },
   { slug: "quote", label: "Get a Quote" },
+  // Moving is available by special request only (Jonathan, Nov 30): keep the page, don't feature it.
+  { slug: "moving", label: "Moving (by request)", short: "Moving", secondary: true },
 ];
 
 /** Links shown inline in the desktop header (the overlay menu shows all). */
-export const headerLinks = ["unit", "pricing", "moving", "about", "faq"];
+export const headerLinks = ["unit", "pricing", "about", "faq"];
+
+/** The desktop header's "Storage for" menu: the use-case pages. */
+export const headerUses = ["renovation-storage", "jobsite-storage", "buy"];
 
 /* ------------------------------------------------------------------ */
 /* Business facts                                                      */
@@ -351,7 +356,8 @@ export const homeFaq: FaqItem[] = faq.flatMap((g) => g.items).filter((i) => i.ho
 /* ------------------------------------------------------------------ */
 
 export const quoteForm = {
-  needs: ["Storage", "Moving", "Storage and moving", "Buy a unit", "Full-service move"],
+  // Moving and full-service moves are by special request, by phone (Jonathan, Nov 30).
+  needs: ["Storage", "Buy a unit"],
   sizes: ["8×12", "8×16", "8×20", "Not sure"],
   button: "Get My Free Quote",
   note: "We'll respond within 15 minutes during business hours (Mon–Sat, 8am–6pm). Outside those hours, first thing the next morning. Your details stay with us. No spam, ever.",

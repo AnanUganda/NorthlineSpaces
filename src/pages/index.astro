@@ -4,14 +4,12 @@ import Layout from "../layouts/Layout.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
-import SizeTable from "../components/SizeTable.astro";
-import Faq from "../components/Faq.astro";
 import Title from "../components/Title.astro";
 import { images, href, audiences } from "../data/site";
 import { getContent, getPage } from "../lib/content";
 
 const content = await getContent();
-const { homeFaq, business } = content;
+const { business } = content;
 const { t, items, image } = await getPage("home");
 
 const n3 = [1, 2, 3];
@@ -27,58 +25,21 @@ const stats = n4.map((i) => ({
   icon: icons[i - 1],
 }));
 
-// Service cards: the copy comes from the CMS; slug + photo stay with the code.
-const services = audiences.map((a, i) => ({
-  ...a,
-  title: t(`service${i + 1}Title`),
-  short: t(`service${i + 1}Short`),
-  blurb: t(`service${i + 1}Text`),
-  tags: items(`service${i + 1}Tags`),
-}));
+// Service cards: the copy comes from the CMS (fields keyed by the card's original
+// position); slug + photo stay with the code. Moving is by special request only,
+// so it isn't featured here; it stays reachable from the menu and footer.
+const services = audiences
+  .map((a, i) => ({
+    ...a,
+    title: t(`service${i + 1}Title`),
+    short: t(`service${i + 1}Short`),
+    blurb: t(`service${i + 1}Text`),
+    tags: items(`service${i + 1}Tags`),
+  }))
+  .filter((a) => a.slug !== "moving")
+  .map((a, i) => ({ ...a, index: "ABCD"[i] }));
 const heroImage = image("heroImage");
 
-const work = [
-  {
-    span: "span-7",
-    ratio: "media--4x3",
-    image: images.unitOpenInterior,
-    alt: "Northline unit with the roll-up door open, showing the lit, wood-lined interior",
-    title: t("photo1Title"),
-    year: t("photo1Tag"),
-    desc: t("photo1Text"),
-    chips: items("photo1Chips"),
-  },
-  {
-    span: "span-5",
-    ratio: "media--3x4",
-    image: images.detailBadgeTrim,
-    alt: "Close-up of the cedar-tone trim and Northline badge on the unit",
-    title: t("photo2Title"),
-    year: t("photo2Tag"),
-    desc: t("photo2Text"),
-    chips: items("photo2Chips"),
-  },
-  {
-    span: "span-5",
-    ratio: "media--1x1",
-    image: images.estateAerial,
-    alt: "Aerial view of a Northline unit on the paved courtyard of a hillside estate",
-    title: t("photo3Title"),
-    year: t("photo3Tag"),
-    desc: t("photo3Text"),
-    chips: items("photo3Chips"),
-  },
-  {
-    span: "span-7",
-    ratio: "media--4x3",
-    image: images.unitStudioAngle,
-    alt: "Three-quarter view of a Northline unit showing the window and walk-in side door",
-    title: t("photo4Title"),
-    year: t("photo4Tag"),
-    desc: t("photo4Text"),
-    chips: items("photo4Chips"),
-  },
-];
 ---
 
 <Layout slug="" light>
@@ -135,7 +96,7 @@ const work = [
         </a>
       </div>
 
-      <div class="hero__strip">
+      <div class="hero__strip" style={`--strip-n: ${services.length}`}>
         {
           services.map((a) => (
             <a href={href(a.slug)}>
@@ -191,7 +152,7 @@ const work = [
           <Eyebrow no="02" label={t("servicesLabel")} />
           <h2 class="h2" data-reveal><Title head={t("servicesHeading")} accent={t("servicesAccent")} /></h2>
         </div>
-        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("servicesText")}</p>
+        <p class="lede section-head__aside" data-reveal style="--delay: 80ms">{t("servicesIntro")}</p>
       </div>
 
       <div class="svc" data-reveal>
@@ -236,7 +197,7 @@ const work = [
         </div>
       </div>
 
-      <div class="feature-list mb-4" data-reveal>
+      <div class="feature-list" data-reveal>
         {
           n3.map((i) => (
             <div class="feature">
@@ -249,46 +210,6 @@ const work = [
           ))
         }
       </div>
-
-      <div class="masonry">
-        {
-          work.map((w, i) => (
-            <a class:list={["work", w.span]} href={href("unit")} data-reveal="scale" style={`--delay: ${(i % 2) * 90}ms`}>
-              <div class:list={["media", "media--hover", "work__media", w.ratio]}>
-                <Img src={w.image} alt={w.alt} widths={[700, 1100, 1500]} sizes="(max-width: 860px) 100vw, 700px" format="webp" quality={72} />
-                <span class="img-btn">
-                  <Icon name="arrow-up-right" />
-                </span>
-              </div>
-              <div class="work__row">
-                <span class="work__title">{w.title}</span>
-                <span class="work__year">{w.year}</span>
-              </div>
-              <p class="work__desc">{w.desc}</p>
-              <div class="chips">{w.chips.map((c) => <span class="chip">{c}</span>)}</div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Sizes & pricing ===================== -->
-  <section class="section section--flush-top">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <Eyebrow no="04" label={t("pricingLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("pricingHeading")} accent={t("pricingAccent")} /></h2>
-        </div>
-        <div class="section-head__aside" data-reveal style="--delay: 80ms">
-          <p class="lede mb-2">{t("pricingText")}</p>
-          <Button href={href("pricing")} label="See full pricing" variant="outline" size="sm" />
-        </div>
-      </div>
-
-      <SizeTable mode="both" />
-      <p class="small muted mt-2" data-reveal>{t("pricingNote")}</p>
     </div>
   </section>
 
@@ -300,7 +221,7 @@ const work = [
     <div class="container">
       <div class="section-head">
         <div>
-          <Eyebrow no="05" label={t("stepsLabel")} />
+          <Eyebrow no="04" label={t("stepsLabel")} />
           <h2 class="h2" data-reveal><Title head={t("stepsHeading")} accent={t("stepsAccent")} /></h2>
         </div>
         <div class="section-head__aside" data-reveal style="--delay: 80ms">
@@ -325,79 +246,4 @@ const work = [
     </div>
   </section>
 
-  <!-- ===================== Beliefs ===================== -->
-  <section class="section section--white">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <Eyebrow no="06" label={t("beliefsLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("beliefsHeading")} accent={t("beliefsAccent")} /></h2>
-        </div>
-        <div class="section-head__aside" data-reveal style="--delay: 80ms">
-          <p class="lede mb-2">{t("beliefsText")}</p>
-          <a class="link" href={href("about")}>Our story <Icon name="arrow-right" /></a>
-        </div>
-      </div>
-
-      <div class="feature-list" data-reveal>
-        {
-          n3.map((i) => (
-            <div class="feature">
-              <span class="index">(0{i})</span>
-              <div>
-                <h3 class="feature__title">{t(`belief${i}Title`)}</h3>
-                <p class="feature__desc">{t(`belief${i}Text`)}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== Success + stakes ===================== -->
-  <section class="section section--flush-top">
-    <div class="container">
-      <div class="section-head section-head--stack">
-        <div>
-          <Eyebrow no="07" label={t("outcomesLabel")} />
-          <h2 class="h2" data-reveal><Title head={t("outcomesHeading")} accent={t("outcomesAccent")} /></h2>
-        </div>
-      </div>
-      <div class="outcomes" data-reveal>
-        <div class="outcomes__with">
-          <p class="label">{t("withLabel")}</p>
-          <ul class="reasons">
-            {n4.map((i) => t(`with${i}`)).filter(Boolean).map((x) => <li class="reason"><span>{x}</span></li>)}
-          </ul>
-          <div class="mt-3">
-            <Button variant="accent" href={href("quote")} label="Get My Free Quote" size="sm" />
-          </div>
-        </div>
-        <div class="outcomes__without">
-          <p class="label faint">{t("withoutLabel")}</p>
-          <ul>
-            {n3.map((i) => t(`without${i}`)).filter(Boolean).map((x) => <li>{x}</li>)}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FAQ ===================== -->
-  <section class="section section--white">
-    <div class="container">
-      <div class="split">
-        <div class="split__sticky">
-          <Eyebrow no="08" label={t("faqLabel")} />
-          <h2 class="h2 mb-2" data-reveal><Title head={t("faqHeading")} accent={t("faqAccent")} /></h2>
-          <p class="lede mb-2" data-reveal style="--delay: 80ms">{t("faqText")}</p>
-          <a class="link" href={href("faq")} data-reveal style="--delay: 140ms">
-            Ask us anything <Icon name="arrow-right" />
-          </a>
-        </div>
-        <Faq items={homeFaq} />
-      </div>
-    </div>
-  </section>
 </Layout>

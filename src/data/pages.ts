@@ -112,12 +112,12 @@ export const pages = {
       f("stat4Sub", "1 · About us — Number box 4, small text", "The price you see is the price you pay"),
 
       ...head(2, "How we can help", "services", "How we can help", "Whatever you're working on,", "we've got space for it."),
-      f("servicesText", "2 · How we can help — Text", "Renovating, moving, building or just out of room? One well-built unit, delivered to your driveway or jobsite."),
+      f("servicesIntro", "2 · How we can help — Text", "Renovating, building or just out of room? One well-built unit, delivered to your driveway or jobsite."),
       f("service1Title", "2 · How we can help — Card 1 (Renovation) title", "Renovation storage"),
       f("service1Short", "2 · How we can help — Card 1 short name (shortcut under the top photo)", "Renovation"),
       f("service1Text", "2 · How we can help — Card 1 text", "Clear the room, protect your furniture, and get to it any time. It's a few steps from the work, not across town."),
       f("service1Tags", "2 · How we can help — Card 1 tags (separate with ·)", "Homeowners · Businesses · Month to month"),
-      f("service2Title", "2 · How we can help — Card 2 (Moving) title", "Moving"),
+      f("service2Title", "2 · How we can help — Card 2 (Moving) title — not shown: moving is by request", "Moving"),
       f("service2Short", "2 · How we can help — Card 2 short name", "Moving"),
       f("service2Text", "2 · How we can help — Card 2 text", "Load at your own pace with no rental truck and no deadline, or let our team do the heavy lifting."),
       f("service2Tags", "2 · How we can help — Card 2 tags (separate with ·)", "Self-move · Full service · No deadline"),
@@ -136,55 +136,19 @@ export const pages = {
         ["Your home still looks good.", "Charcoal siding and cedar-tone trim that suit a beautiful driveway."],
         ["Loading is easy.", "A wide roll-up door at ground level, with no ramps to wrestle."],
       ], "Benefit"),
-      ...[
-        ["Walk right in", "Interior", "Ground-level loading through a wide roll-up door. Lined and insulated inside, with optional interior lighting.", "Roll-up door · Insulated · Ground level"],
-        ["Built like it's meant to stay", "Detail", "Durable double wall construction in high-grade aluminum, with clean, simple lines.", "Double wall · High-grade aluminum"],
-        ["At home on any property", "On site", "Designed to sit in front of a beautiful home without looking out of place.", "Driveway or courtyard · Secure locking"],
-        ["Window and side door", "Select sizes", "Natural light to see what you're doing, and a walk-in door so you can grab something without opening the main one.", "Window · Side door · 8×16 · 8×20"],
-      ].flatMap(([title, tag, text, chips], i) => [
-        f(`photo${i + 1}Title`, `3 · Your unit — Photo ${i + 1} title`, title),
-        f(`photo${i + 1}Tag`, `3 · Your unit — Photo ${i + 1} small tag`, tag),
-        f(`photo${i + 1}Text`, `3 · Your unit — Photo ${i + 1} text`, text),
-        f(`photo${i + 1}Chips`, `3 · Your unit — Photo ${i + 1} chips (separate with ·)`, chips),
-      ]),
-
-      ...head(4, "Sizes & pricing", "pricing", "Sizes & pricing", "Simple pricing.", "No surprises."),
-      f("pricingText", "4 · Sizes & pricing — Text", "The price you see is the price you pay. Month to month, keep it as long as you need. {deliveryFee} delivery and pickup within {deliveryRadius} of {town}."),
-      f("pricingNote", "4 · Sizes & pricing — Small note under the prices", "Not sure which size? Tell us what you're storing and we'll help you choose when we call."),
-
-      ...head(5, "How it works", "steps", "How it works", "Three simple steps.", "One phone call."),
-      f("stepsText", "5 · How it works — Text", "No forms that go nowhere, no \"call for pricing\". Tell us what you need and a real person calls you back."),
-      ...titled(5, "How it works", "step", [
+      ...head(4, "How it works", "steps", "How it works", "Three simple steps.", "One phone call."),
+      f("stepsText", "4 · How it works — Text", "No forms that go nowhere, no \"call for pricing\". Tell us what you need and a real person calls you back."),
+      ...titled(4, "How it works", "step", [
         ["Get your free quote", "Tell us what you need, and a real person gets back to you with your price."],
         ["We deliver and place it", "Your unit arrives for a flat {deliveryFee} within {deliveryRadius} of {town}, set exactly where you want it."],
         ["Load at your own pace", "Keep it month to month, for as long as you need. Call us when you're done."],
       ], "Step"),
 
-      ...head(6, "What we believe", "beliefs", "What we believe", "A family business,", "not a franchise."),
-      f("beliefsText", "6 · What we believe — Text", "When you call Northline, you talk to us. Honest prices, a real person on the phone, and care for every property we visit."),
-      ...titled(6, "What we believe (also shown on About)", "belief", [
+      ...titled(5, "About page: What we believe", "belief", [
         ["Storage can look good.", "Your driveway deserves better than an eyesore."],
         ["Prices should be honest.", "What you see is what you pay. No hidden fees, no fine print."],
         ["People should come first.", "You'll always talk to us, not a call center."],
       ], "Belief"),
-
-      ...head(7, "Picture it", "outcomes", "Picture it", "Your project with one less thing", "to worry about."),
-      f("withLabel", "7 · Picture it — Left column title", "With Northline"),
-      ...list(7, "Picture it", "with", [
-        "Your furniture is safe, dry and a few steps from your door",
-        "You know exactly what you're paying, from day one",
-        "Your driveway still looks like part of your home",
-        "A real person answers when you call",
-      ], "With Northline, point"),
-      f("withoutLabel", "7 · Picture it — Right column title", "Without it"),
-      ...list(7, "Picture it", "without", [
-        "Heat-warped furniture and damaged electronics",
-        "Fees you only discover on the bill",
-        "An eyesore your neighbors are counting the days on",
-      ], "Without it, point"),
-
-      ...head(8, "FAQ", "faq", "FAQ", "Questions,", "answered."),
-      f("faqText", "8 · FAQ — Text (the questions themselves are in “List: FAQs”)", "Sizes, delivery, permits, buying: the things people ask us most."),
 
       ...seoFields(""),
     ],
@@ -252,8 +216,6 @@ export const pages = {
       f("deliveryNearText", "4 · Extras — Card 1, line 1 rest", "a flat {deliveryFee} for delivery and pickup."),
       f("deliveryFarLead", "4 · Extras — Card 1, line 2 bold start", "Beyond {deliveryRadius}:"),
       f("deliveryFarText", "4 · Extras — Card 1, line 2 rest", "we'll quote your distance fee upfront, before you book."),
-      f("fullServiceTitle", "4 · Extras — Card 2 title", "Full-service moves"),
-      f("fullServiceText", "4 · Extras — Card 2 text", "Want us to load and unload for you? Every move is different, so we'll put together a custom quote."),
       f("includedTitle", "4 · Extras — Card 3 title", "What's always included"),
       ...list(4, "Extras", "included", [
         "Insulated, weatherproof unit",
@@ -297,30 +259,16 @@ export const pages = {
     collection: "PageMoving",
     title: "Page: Moving",
     slug: "moving",
+    // Moving is by special request only (Jonathan Hurst, Nov 30). New field keys so the
+    // old full-service copy in the CMS is retired ("Not used on the site") on the next sync.
     fields: [
-      ...hero("Portable moving & storage", "Move on your schedule, or let us do", "the heavy lifting.", "Load at your own pace with no rental truck and no deadline. Or let our team pack the unit for you."),
-      ...head(2, "Two ways to move", "ways", "Two ways to move", "Do it yourself,", "or full service."),
-      f("waysColA", "2 · Two ways to move — Table, column 1 title", "Do it yourself"),
-      f("waysColB", "2 · Two ways to move — Table, column 2 title", "Full-service move"),
-      ...[
-        ["Who loads", "You, at your own pace", "Our team"],
-        ["Who unloads", "You", "Our team"],
-        ["Pricing", "Monthly rent + mileage fee (custom quote)", "Custom quote"],
-        ["Best for", "Flexible timelines, saving money", "Busy families, heavy furniture, people who'd rather not lift a thing"],
-      ].flatMap(([k, a, b], i) => [
-        f(`row${i + 1}Label`, `2 · Two ways to move — Row ${i + 1}, label`, k),
-        f(`row${i + 1}A`, `2 · Two ways to move — Row ${i + 1}, do it yourself`, a),
-        f(`row${i + 1}B`, `2 · Two ways to move — Row ${i + 1}, full service`, b),
-      ]),
-      ...head(3, "Why move with us", "why", "Why move with Northline", "Less hauling.", "Less hurry."),
-      ...pairs(3, "Why move with us", "reason", [
-        ["No rental truck.", "No white-knuckle driving, no rushed return."],
-        ["Load at ground level.", "No steep ramps."],
-        ["Double wall construction.", "Sturdy aluminum walls protect your things on the road."],
-        ["Insulated protection.", "Your things travel and wait in a more stable environment."],
-      ]),
-      ...head(4, "Mileage fee", "distance", "Mileage fee", "Every move includes a mileage fee,", "quoted upfront."),
-      f("distanceText", "4 · Mileage fee — Text", "Moves are priced by distance, so you get a custom quote before you book, never after. Tell us where you're headed and we'll confirm it on the call."),
+      f("requestKeyword", "1 · Top of page — Keyword line (small text, helps Google)", "Moving services"),
+      f("requestHeadline", "1 · Top of page — Headline", "Moving help,"),
+      f("requestAccent", "1 · Top of page — Headline, bronze part", "by special request."),
+      f("requestNote", "1 · Top of page — Note", "Some moving services are available upon special request. Call us to discuss what you need."),
+      f("requestCall", "1 · Top of page — Call button text (the number is in Site-wide: Business details)", "Call {phone}"),
+      f("requestStorageLead", "2 · Storage — Bold start", "Need storage while you move?"),
+      f("requestStorageText", "2 · Storage — Rest of the sentence", "Our insulated units are delivered to your driveway, and you load them at your own pace."),
       ...seoFields("moving"),
     ],
   },
@@ -392,6 +340,7 @@ export const pages = {
         ["We book your delivery", "for a date that works for you"],
         ["We deliver it", "and place it exactly where you want"],
       ]),
+      f("callLead", "2 · Form — Line above the call link, beside the form", "Moving, or something not on the form? Call us to talk it through."),
       f("formNote", "2 · Form — Small print under the button", "Business hours are {businessHours}. Your details stay with us. No spam, ever."),
       f("formConsent", "2 · Form — Consent line under the button (a Privacy Policy link is added after it)", "By sending this, you agree we may call, text or email you about your request. Message and data rates may apply."),
       f("thanksTitle", "2 · Form — Thank-you message, title", "Thanks, we've got your request."),

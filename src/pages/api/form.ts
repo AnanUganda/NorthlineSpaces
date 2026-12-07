@@ -8,6 +8,7 @@
  */
 import type { APIRoute } from "astro";
 import { submissions } from "@wix/forms";
+import { quoteForm } from "../../data/site";
 
 const FORMS = {
   quote: {
@@ -40,6 +41,8 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const QUOTE_NEEDS: string[] = quoteForm.needs;
 
 /** Wix Forms wants phone numbers with a country code. "760-330-1670" → "+17603301670". */
 function toE164(raw: string): string | null {
@@ -77,6 +80,8 @@ export const POST: APIRoute = async ({ request }) => {
     values[field] = v;
   }
   if (values.email && !EMAIL.test(values.email)) missing.push("email");
+  // Quote form: only the options the website offers (moving and full-service moves are by phone).
+  if (key === "quote" && values.need && !QUOTE_NEEDS.includes(values.need)) missing.push("need");
   if (values.phone) {
     const phone = toE164(values.phone);
     if (phone) values.phone = phone;

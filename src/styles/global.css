@@ -767,9 +767,110 @@ a:hover > .img-btn,
   letter-spacing: -0.01em;
 }
 
-.header__links a {
+.header__links {
+  align-items: center;
+}
+
+.header__links a,
+.drop__btn {
   opacity: 0.72;
   transition: opacity 0.25s var(--ease);
+}
+
+/* "Storage for" dropdown */
+.drop {
+  position: relative;
+}
+
+.drop__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.drop__btn:hover,
+.drop__btn.is-current,
+.drop.is-open .drop__btn {
+  opacity: 1;
+}
+
+.drop__chev {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s var(--ease);
+}
+
+.drop.is-open .drop__chev {
+  transform: rotate(180deg);
+}
+
+.drop__panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -18px;
+  min-width: 220px;
+  display: grid;
+  padding: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -18px rgba(22, 20, 18, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    visibility 0s linear 0.2s;
+}
+
+.drop.is-open .drop__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.header .drop__panel a {
+  opacity: 1;
+  text-shadow: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.header .drop__panel a:hover,
+.header .drop__panel a:focus-visible,
+.header .drop__panel a[aria-current="page"] {
+  background: var(--ink-08);
+}
+
+/* Moving is by request: reachable, visibly secondary */
+.header .drop__panel .drop__minor {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  font-weight: 500;
+  color: var(--ink-60);
+}
+
+.menu__minor {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .header__links a:hover,
@@ -881,19 +982,30 @@ a:hover > .img-btn,
 }
 
 .menu__links {
-  align-self: center;
+  /* Fill the space between header and foot; centre when it fits, scroll when it doesn't
+     (centring with align-self let a tall list spill over the header and foot). */
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1vw, 12px);
+  gap: clamp(4px, min(1vw, 1.2svh), 12px);
   padding-block: 24px;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu__links > :first-child {
+  margin-top: auto;
+}
+
+.menu__links > :last-child {
+  margin-bottom: auto;
 }
 
 /* Mobile: the hamburger menu gets roomier spacing between items */
 @media (max-width: 1040px) {
   .menu__links {
-    gap: 18px;
+    gap: clamp(8px, 2svh, 18px);
   }
   .menu__link {
     line-height: 1.1;
@@ -904,7 +1016,8 @@ a:hover > .img-btn,
   display: inline-flex;
   align-items: flex-start;
   gap: 4px;
-  font-size: clamp(36px, 6.4vw, 64px);
+  /* scale with height too, so ten links fit short laptop and landscape screens */
+  font-size: clamp(24px, min(max(36px, 6.4vw), 4.6svh), 64px);
   line-height: 1.05;
   letter-spacing: -0.05em;
   font-weight: 500;
@@ -934,8 +1047,9 @@ a:hover > .img-btn,
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 16px 32px;
-  padding-block: 28px;
+  padding-block: clamp(14px, 3svh, 28px);
   border-top: 1px solid var(--line);
   font-size: 14px;
   color: var(--ink-60);
@@ -1181,7 +1295,7 @@ body.menu-open {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--strip-n, 4), 1fr);
   border-top: 1px solid var(--on-dark-line);
   background: rgba(22, 20, 18, 0.4);
   -webkit-backdrop-filter: blur(14px);
@@ -1895,6 +2009,10 @@ body.menu-open {
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
   border-top: 1px solid var(--line);
+}
+
+.feature-list--2 {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .feature {

@@ -21,9 +21,9 @@ export const seo: Record<string, { title: string; description: string }> = {
       "Keep furniture safe, dry and close during your remodel with insulated portable storage delivered to your Fallbrook driveway. Month to month, $99 delivery.",
   },
   moving: {
-    title: "Portable Storage for Moving | Northline Spaces",
+    title: "Moving Services by Request | Northline Spaces",
     description:
-      "Load at your own pace with no rental truck, or let our team do the heavy lifting. Insulated portable moving and storage in Fallbrook and North County.",
+      "Some moving services are available by special request. Call Northline Spaces at 760-330-1670 to discuss what you need. Insulated portable storage across Southern California.",
   },
   "jobsite-storage": {
     title: "Jobsite Storage Containers | Northline Spaces",

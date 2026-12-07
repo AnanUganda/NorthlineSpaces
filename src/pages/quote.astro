@@ -4,6 +4,7 @@ import PageHero from "../components/PageHero.astro";
 import Title from "../components/Title.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
 import { quoteForm, href } from "../data/site";
 import { getContent, getPage } from "../lib/content";
 
@@ -36,6 +37,16 @@ const { t } = page;
               ))
             }
           </ol>
+          {
+            business.phone && (
+              <p class="quote__call" data-reveal>
+                <span>{t("callLead")}</span>
+                <a class="link" href={`tel:+1${business.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`}>
+                  Call {business.phone} <Icon name="arrow-up-right" />
+                </a>
+              </p>
+            )
+          }
         </div>
 
         <!-- Form -->
@@ -126,3 +137,19 @@ const { t } = page;
     fallback: `Sorry, that didn't go through. Please try again, or call us at ${form?.dataset.phone ?? ""}.`,
   });
 </script>
+
+<style>
+  .quote__call {
+    display: grid;
+    gap: 6px;
+    margin-top: clamp(28px, 3vw, 40px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-60);
+    font-size: 15px;
+  }
+  .quote__call .link {
+    color: var(--ink);
+    width: fit-content;
+  }
+</style>
